@@ -1,7 +1,7 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
-from .serializers import UserProfileSerializer
+from .serializers import UserProfileSerializer,ReferredStudentSerializer, ReferredAgentSerializer
 from scholarship.serializers import ScholarshipSerializer
 from .models import PaymentInfo
 from scholarship.models import Scholarship
@@ -124,3 +124,69 @@ class StudentLoginView(APIView):
             "last_name": student.last_name,
             "phone_number": student.phone_number,
         }, status=status.HTTP_200_OK)
+    
+
+#Earnings table
+# views.py
+
+
+
+
+class AgentEarningsDashboardView(APIView):
+    def get(self, request, agent_id):
+        try:
+            agent = PaymentInfo.objects.get(custom_id=agent_id)
+        except PaymentInfo.DoesNotExist:
+            return Response({"error": "Agent not found"}, status=status.HTTP_404_NOT_FOUND)
+
+        # Get only students where all required fields are filled
+        referred_students = Scholarship.objects.filter(
+            agentid=agent.id,
+            aadhar_card_number__isnull=False,
+            aadhar_photo__isnull=False,
+            first_name__isnull=False,
+            last_name__isnull=False,
+            phone_number__isnull=False,
+            password__isnull=False,
+            parent_name__isnull=False,
+            parent_phone_number__isnull=False,
+            permanent_address__isnull=False,
+            district__isnull=False,
+            taluk__isnull=False,
+            board_of_education__isnull=False,
+            present_class__isnull=False,
+            marks_obtained__isnull=False,
+            college_name__isnull=False,
+            student_photo__isnull=False,
+            study_certificate_photo__isnull=False,
+            payment_screenshot__isnull=False,
+            utr_transaction_id__isnull=False,
+            account_holder_name__isnull=False,
+            account_number__isnull=False,
+            ifsc_code__isnull=False,
+            passbook_photo__isnull=False,
+        )
+
+        # Get only agents referred by this agent with all required fields filled
+        referred_agents = PaymentInfo.objects.filter(
+            agentid=agent.id,
+            first_name__isnull=False,
+            last_name__isnull=False,
+            phone_number__isnull=False,
+            password__isnull=False,
+            account_holder_name__isnull=False,
+            utr_id__isnull=False,
+            payment_screenshot__isnull=False,
+            application_fees__isnull=False,
+        )
+
+        # Build response
+        response = {
+            "custom_id": agent.custom_id,
+            "first_name": agent.first_name,
+            "last_name": agent.last_name,
+            "referred_students": ReferredStudentSerializer(referred_students, many=True).data,
+            "referred_agents": ReferredAgentSerializer(referred_agents, many=True).data,
+        }
+
+        return Response(response)

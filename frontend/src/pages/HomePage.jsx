@@ -57,6 +57,9 @@ navigate("/distributor");
 const scholorship=()=>{
 navigate("/scholorshipdetails");
 }
+const Membership=()=>{
+navigate("/loan-info");
+}
   return (
     <div className="font-sans w-screen overflow-x-hidden">
       <Header activeSection={activeSection} scrollLinks={scrollLinks} />
@@ -80,23 +83,23 @@ navigate("/scholorshipdetails");
                 We provide scholarships to help you learn, grow, and succeed.Start your journey toward a brighter future today.
               </p>
               <button 
-                onClick={scrollToContact}
-                className="mt-8 mr-4 text-white px-8 py-4 rounded-lg text-lg font-semibold shadow-lg hover:opacity-90 transition-opacity"
-                style={{ backgroundColor: 'rgba(137, 12, 37, 1)' }}
+                onClick={Membership}
+                className="mt-8 mr-4 text-white px-4 py-4 rounded-lg  font-bold shadow-lg hover:opacity-90 transition-opacity"
+                style={{ backgroundColor: 'rgba(252, 8, 56, 1)' }}
               >
-                Contact us
+               Registration For Loan
               </button>
               <button 
               onClick={agent}
-                className="mt-8 mr-4 text-white px-8 py-4 rounded-lg text-lg font-semibold shadow-lg hover:opacity-90 transition-opacity"
-                style={{ backgroundColor: 'rgba(137, 12, 37, 1)' }}
+                className="mt-8 mr-4 text-black px-8 py-4 rounded-lg text-lg font-semibold shadow-lg hover:opacity-90 transition-opacity"
+                style={{ backgroundColor: 'rgba(255, 241, 52, 1)' }}
               >
                 Agent Portal
               </button>
               <button 
               onClick={scholorship}
-                className="mt-8 text-white px-8 py-4 rounded-lg text-lg font-semibold shadow-lg hover:opacity-90 transition-opacity"
-                style={{ backgroundColor: 'rgba(137, 12, 37, 1)' }}
+                className="mt-8 text-black px-8 py-4 rounded-lg text-lg font-semibold shadow-lg hover:opacity-90 transition-opacity"
+                style={{ backgroundColor: 'rgba(85, 247, 49, 1)' }}
               >
                 Apply Scholarship
               </button>

@@ -7,6 +7,8 @@ urlpatterns = [
     path('phone-check/', CheckPhoneNumberAPIView.as_view(), name='phone-check'),
     path('agent-reset-password/', AgentPasswordResetView.as_view(), name='agent-reset-password'),
 
+     path("agent-earnings/<str:agent_id>/", AgentEarningsDashboardView.as_view(), name="agent-earnings"),
+
     path('student-signup/', StudentSignupView.as_view(), name='student-signup'),
     path('student-phoneCheck/', CheckPhoneView.as_view(), name='student-phoneCheck'),
     path("get-agent-id/", GetAgentIDView.as_view()),

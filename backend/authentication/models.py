@@ -21,6 +21,8 @@ class PaymentInfo(models.Model):
     account_holder_name = models.CharField(max_length=150)
     utr_id = models.CharField(max_length=100, unique=True)
     payment_screenshot = models.ImageField(upload_to='payment_screenshots/')
+    application_fees = models.CharField(max_length=10, blank=True, null=True)
+
     agentid = models.ForeignKey(
         'self',
         on_delete=models.SET_NULL,

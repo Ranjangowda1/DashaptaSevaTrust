@@ -7,12 +7,14 @@ import ShikshaJyothiCard from './pages/scholorshipdetails';
 import AboutUs from './pages/about';
 import ProtectedRoute from './pages/ProtectedRoute';
 import SProtectedRoute from './pages/studentProtectedRoute';
+import LProtectedRoute from './pages/membershipprotected';
 
 
 import LoginPage from './pages/agent/AgentLogin';
 import SignUpPage from './pages/agent/AgentSignUp';
 import PaymentPage from './pages/agent/Payment';
 import WelcomePage from './pages/agent/AgentWelcome';
+import EarningsPage from './pages/agent/Earnings';
 
 import TermsAndConditions from './pages/agent/TermsAndConditions';
 import STermsAndConditions from './pages/student/termsAndConditions';
@@ -28,6 +30,17 @@ import SForgotPassword from './pages/student/studentForgotPassword';
 import SupportForm from './pages/student/helpAndSupport';
 import DashboardLayout from "./layout/DashboardLayout";
 
+import LoanApplicationForm from './pages/loan/loanform';
+import LoanTermsAndConditions from './pages/loan/loanTerms';
+import MembershipForm from './pages/loan/membership';
+import LoanSignupPage from './pages/loan/loansignup';
+import LaonLoginPage from './pages/loan/loanlogin';
+import InterestFreeLoansPage from './pages/loan/loaninfo';
+import LoanDashboardLayout from './pages/loan/LoanLayout';
+import LoanDashboard from './pages/loan/loanDashboard';
+
+
+
 
 
 function App() {
@@ -41,6 +54,7 @@ function App() {
       <Route path='/agent-login' element={<LoginPage/>}/>
       <Route path='/agent-signup' element={<SignUpPage/>}/>
       <Route path='/payment' element={<PaymentPage/>}/>
+      <Route path='/earning' element={<EarningsPage/>}/>
       <Route
         path='/AgentWelcome'
         element={
@@ -57,9 +71,9 @@ function App() {
         {/* student page */}
       <Route
           element={
-            <ProtectedRoute role="student">
+            <SProtectedRoute role="student">
               <DashboardLayout />
-            </ProtectedRoute>
+            </SProtectedRoute>
           }
         >
           <Route path="/dashboard" element={<Dashboard />} />
@@ -76,6 +90,24 @@ function App() {
       <Route path="/agent-forgot-password" element={<SForgotPassword userType="agent" />} />
 
 
+    <Route
+          element={
+            <LProtectedRoute role="member">
+              <LoanDashboardLayout />
+            </LProtectedRoute>
+          }
+        >
+      <Route path="/loan" element={<LoanApplicationForm />} />
+      <Route path="/membership" element={<MembershipForm />} />
+      <Route path="/Loan-Dashboard" element={<LoanDashboard />} />
+      <Route path="/lsupport" element={<SupportForm />} />
+        </Route>
+     
+      <Route path="/loan-terms" element={<LoanTermsAndConditions />} />
+      
+      <Route path="/loan-signup" element={<LoanSignupPage />} />
+      <Route path="/loan-login" element={<LaonLoginPage />} />
+      <Route path="/loan-info" element={<InterestFreeLoansPage />} />
     </Routes>
     </Router>
    

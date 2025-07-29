@@ -42,9 +42,17 @@ const WelcomePage = () => {
         />
 
         <p className="text-xl text-black mb-6 leading-relaxed">
-          <strong>Great to have you with us!</strong><br />
-          You’re now part of a community that values integrity, service, and success. We’re here to support you every step of the way.
-        </p>
+  <strong>Great to have you with us!</strong><br />
+  You’re now part of a community that values integrity, service, and success. We’re here to support you every step of the way.
+</p>
+
+<button
+  onClick={() => navigate("/earning")}
+  className="w-fit bg-[#003F9D] hover:bg-blue-800 text-white font-semibold px-6 py-3 rounded-md mb-8"
+>
+  Your Earnings
+</button>
+
 
         <div className="bg-[rgba(137,12,37,1)] text-white rounded-xl p-6 w-full max-w-xl mb-8">
           <h3 className="text-xl font-semibold mb-6 text-center">Your Profile</h3>
