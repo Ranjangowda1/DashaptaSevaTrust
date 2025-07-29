@@ -53,7 +53,7 @@ useEffect(() => {
             <img
               src="/images/memberWelcome.png"
               alt="Welcome"
-              className="w-[300px] h-[200px] object-contain transform -translate-x-20 scale-110"
+              className="w-[300px] h-[200px] object-contain transform-translate-x-20 scale-110"
             />
           </div>
         </div>

@@ -18,6 +18,7 @@ export default function LoanSignupPage() {
   const [phoneExistsModal, setPhoneExistsModal] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+const [successModal, setSuccessModal] = useState(false);
 
   const refs = {
     firstName: useRef(null),
@@ -101,7 +102,7 @@ if (formData.referralId) {
     const res = await request("/loan-signup/", "POST", payload);
 
     if (res.message === "Signup successful") {
-      navigate("/loan-login");
+     setSuccessModal(true);
     } else {
       alert("Signup failed. Please try again.");
     }
@@ -325,6 +326,49 @@ if (formData.referralId) {
             </Dialog.Panel>
           </div>
         </Dialog>
+        <Dialog
+  open={successModal}
+  onClose={() => setSuccessModal(false)}
+  className="fixed z-10 inset-0 overflow-y-auto"
+>
+  <div className="flex items-center justify-center min-h-screen px-4">
+    <div className="fixed inset-0 bg-black opacity-30" aria-hidden="true" />
+    <Dialog.Panel className="bg-white rounded-2xl max-w-sm mx-auto p-6 z-50">
+       <div className="flex justify-center mb-4">
+      <div className="bg-green-600 rounded-full p-3">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          className="h-6 w-6 text-white"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          strokeWidth={2}
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+    </div>
+      <h2 className="text-2xl font-semibold text-center mb-2 text-green-700">
+        Signup Successful
+      </h2>
+      <p className="text-center text-gray-600 mb-4">
+        Your account has been created successfully.
+      </p>
+      <div className="flex justify-center">
+        <button
+          onClick={() => {
+            setSuccessModal(false);
+            navigate("/loan-login");
+          }}
+          className="px-6 py-2 bg-green-600 text-white rounded hover:bg-green-700"
+        >
+          Proceed to Login
+        </button>
+      </div>
+    </Dialog.Panel>
+  </div>
+</Dialog>
+
       </div>
     </div>
   );
