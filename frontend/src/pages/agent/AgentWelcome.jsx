@@ -91,6 +91,13 @@ const WelcomePage = () => {
           >
             Agent Referral
           </button>
+          <button
+    onClick={() => navigate(`/loan-signup?agent_id=${user.custom_id}`)}
+    className="px-6 py-3 text-lg font-semibold rounded-md text-white"
+    style={{ backgroundColor: "rgba(0, 63, 157, 1)" }}
+  >
+    Loan Referral
+  </button>
         </div>
       </div>
 

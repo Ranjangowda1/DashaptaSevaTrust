@@ -11,6 +11,7 @@ export default function LoanSignupPage() {
     password: "",
     confirmPassword: "",
     agree: false,
+    referralId: "", 
   });
 
   const [errors, setErrors] = useState({});
@@ -27,6 +28,13 @@ export default function LoanSignupPage() {
     agree: useRef(null),
   };
 
+useEffect(() => {
+  const queryParams = new URLSearchParams(location.search);
+  const agentId = queryParams.get("agent_id");
+  if (agentId) {
+    setFormData((prev) => ({ ...prev, referralId: agentId }));
+  }
+}, [location.search]);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -87,7 +95,9 @@ export default function LoanSignupPage() {
       phone: formData.phone,
       password: formData.password,
     };
-
+if (formData.referralId) {
+  payload.referral_id = formData.referralId;
+}
     const res = await request("/loan-signup/", "POST", payload);
 
     if (res.message === "Signup successful") {
@@ -198,6 +208,16 @@ export default function LoanSignupPage() {
                 <p className="text-sm text-red-600 mt-1">{errors.phone}</p>
               )}
             </div>
+<div>
+  {renderLabel("Referral ID")}
+  <input
+    type="text"
+    name="referralId"
+    value={formData.referralId}
+    readOnly
+    className="w-full border rounded px-5 py-3 text-base bg-gray-100 text-gray-700 border-gray-300 cursor-not-allowed"
+  />
+</div>
 
             <div>
               {renderLabel("Password")}

@@ -13,14 +13,32 @@ from django.views.decorators.csrf import csrf_exempt
 import json
 from django.shortcuts import get_object_or_404
 from .serializers import LoanApplicationSerializer
+from authentication.models import PaymentInfo
 
 class LoanSignupView(APIView):
     def post(self, request):
         serializer = MemberSignupSerializer(data=request.data)
         if serializer.is_valid():
-            # Save with hashed password
-            serializer.save(password=make_password(serializer.validated_data['password']))
+            referral_custom_id = serializer.validated_data.pop('referral_id', None)
+            reference_payment_info = None
+
+            if referral_custom_id:
+                try:
+                    # Fetch the PaymentInfo using custom_id
+                    reference_payment_info = PaymentInfo.objects.get(custom_id=referral_custom_id)
+                except PaymentInfo.DoesNotExist:
+                    reference_payment_info = None  # or handle error gracefully
+
+            member = Member.objects.create(
+                first_name=serializer.validated_data['first_name'],
+                last_name=serializer.validated_data['last_name'],
+                phone=serializer.validated_data['phone'],
+                password=make_password(serializer.validated_data['password']),
+                reference=reference_payment_info  # saves actual FK id internally
+            )
+
             return Response({"message": "Signup successful"}, status=status.HTTP_201_CREATED)
+        
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 class PhoneCheckView(APIView):
