@@ -60,6 +60,9 @@ navigate("/scholorshipdetails");
 const Membership=()=>{
 navigate("/loan-info");
 }
+const health=()=>{
+navigate("/health-info");
+}
   return (
     <div className="font-sans w-screen overflow-x-hidden">
       <Header activeSection={activeSection} scrollLinks={scrollLinks} />
@@ -102,6 +105,13 @@ navigate("/loan-info");
                 style={{ backgroundColor: 'rgba(85, 247, 49, 1)' }}
               >
                 Apply Scholarship
+              </button>
+              <button 
+              onClick={health}
+                className="mt-8 text-black px-8 py-4 rounded-lg text-lg font-semibold shadow-lg hover:opacity-90 transition-opacity"
+                style={{ backgroundColor: 'rgba(255, 136, 0, 1)' }}
+              >
+              Apply Health Card
               </button>
             </div>
           </div>

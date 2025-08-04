@@ -3,6 +3,36 @@ import Header from "../components/Header";
 import Contact from '../components/contactus';
 import Footer from './agent/Footer';
 const DistributorshipOffer = () => {
+  const data = [
+    {
+      commitment: "Scholarship",
+      data: 100,
+      conversion: 5,
+      incentive: "Rs 40",
+      total: "Rs 40*5=200",
+    },
+    {
+      commitment: "Olympiad",
+      data: 100,
+      conversion: 1,
+      incentive: "Rs 50",
+      total: "Rs 50*1=50",
+    },
+    {
+      commitment: "General Health card",
+      data: 100,
+      conversion: 5,
+      incentive: "Rs 50",
+      total: "Rs 50*5=250",
+    },
+    {
+      commitment: "Agent referral",
+      data: 100,
+      conversion: 5,
+      incentive: "Rs 500",
+      total: "Rs 500*5=2500",
+    },
+  ];
   return (
     <div className="bg-white text-black">
       <Header scrollLinks={['home', 'about', 'gallery']} />
@@ -172,48 +202,51 @@ const DistributorshipOffer = () => {
       <div className="max-w-6xl mx-auto">
 
         {/* Table */}
-        <div className="overflow-x-auto mb-8 border border-gray-300">
-          <table className="min-w-full text-left border-collapse">
-            <thead className="bg-[rgba(137,12,37,1)] text-white">
-              <tr>
-                <th className="py-3 px-4 font-medium">Daily commitment</th>
-                <th className="py-3 px-4 font-medium">Conversion</th>
-                <th className="py-3 px-4 font-medium">Incentives</th>
-                <th className="py-3 px-4 font-medium">Total Income Per/day</th>
-              </tr>
-            </thead>
-            <tbody className="text-gray-800">
-              <tr className="border-t">
-                <td className="py-3 px-4">Scholarship 100</td>
-                <td className="py-3 px-4">Scholarship 5</td>
-                <td className="py-3 px-4">Rs 40</td>
-                <td className="py-3 px-4">Rs 40*5=200</td>
-              </tr>
-              <tr className="border-t">
-                <td className="py-3 px-4">Olympiad 100</td>
-                <td className="py-3 px-4">Olympiad 1</td>
-                <td className="py-3 px-4">Rs 50</td>
-                <td className="py-3 px-4">Rs 50*1=50</td>
-              </tr>
-              <tr className="border-t">
-                <td className="py-3 px-4">General Health card 100</td>
-                <td className="py-3 px-4">General Health card 5</td>
-                <td className="py-3 px-4">Rs 50</td>
-                <td className="py-3 px-4">Rs 50*5=250</td>
-              </tr>
-              <tr className="border-t">
-                <td className="py-3 px-4">Agent referral 100</td>
-                <td className="py-3 px-4">Agent referral 5</td>
-                <td className="py-3 px-4">Rs 500</td>
-                <td className="py-3 px-4">Rs 500*5=2500</td>
-              </tr>
-              <tr className="border-t font-semibold text-[rgba(137,12,37,1)]">
-                <td colSpan="3" className="py-3 px-4 text-right">Total</td>
-                <td className="py-3 px-4">Rs 3000 Per/day</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+        <div className="overflow-x-auto p-4">
+      <table className="w-full border border-gray-300 text-sm text-left">
+        <thead>
+          <tr className="bg-white">
+            <th className="border border-gray-300 text-xl px-4 py-2 text-[#F15A29] font-semibold">
+              Daily commitment
+            </th>
+            <th className="border border-gray-300 px-4 py-2 text-xl text-[#F15A29] font-semibold">
+              Data
+            </th>
+            <th className="border border-gray-300 px-4 py-2 text-xl text-[#F15A29] font-semibold">
+              Conversion
+            </th>
+            <th className="border border-gray-300 px-4 py-2 text-xl text-[#F15A29] font-semibold">
+              Incentives
+            </th>
+            <th className="border border-gray-300 px-4 py-2 text-xl text-[#F15A29] font-semibold">
+              Total Income Per/day
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {data.map((row, idx) => (
+            <tr key={idx} className="bg-white">
+              <td className="border border-gray-300 text-lg px-4 py-2">{row.commitment}</td>
+              <td className="border border-gray-300 text-lg px-4 py-2 text-center">{row.data}</td>
+              <td className="border border-gray-300 text-lg px-4 py-2 text-center">{row.conversion}</td>
+              <td className="border border-gray-300 text-lg px-4 py-2 text-center">{row.incentive}</td>
+              <td className="border border-gray-300 text-lg px-4 py-2 text-center">{row.total}</td>
+            </tr>
+          ))}
+          <tr>
+            <td
+              colSpan="4"
+              className="border border-gray-300 px-4 py-2 text-lg text-right font-semibold text-[#F15A29]"
+            >
+              Total
+            </td>
+            <td className="border border-gray-300  text-lg px-4 py-2 text-center font-semibold text-[#F15A29]">
+              Rs 3000 Per/day
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
         {/* Monthly & Yearly Commitment */}
         <div className="text-black mb-10 px-2">

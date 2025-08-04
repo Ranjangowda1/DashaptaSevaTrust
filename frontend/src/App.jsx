@@ -39,7 +39,8 @@ import InterestFreeLoansPage from './pages/loan/loaninfo';
 import LoanDashboardLayout from './pages/loan/LoanLayout';
 import LoanDashboard from './pages/loan/loanDashboard';
 
-
+import HTermsAndConditions from './pages/health/healthConditions';
+import HealthCardIntro from './pages/health/healthinfo';
 
 
 
@@ -102,12 +103,14 @@ function App() {
       <Route path="/Loan-Dashboard" element={<LoanDashboard />} />
       <Route path="/lsupport" element={<SupportForm />} />
         </Route>
-     
       <Route path="/loan-terms" element={<LoanTermsAndConditions />} />
-      
       <Route path="/loan-signup" element={<LoanSignupPage />} />
       <Route path="/loan-login" element={<LaonLoginPage />} />
       <Route path="/loan-info" element={<InterestFreeLoansPage />} />
+
+
+      <Route path="/health-info" element={<HealthCardIntro />} />
+      <Route path="/health-terms" element={<HTermsAndConditions />} />
     </Routes>
     </Router>
    
