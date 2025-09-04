@@ -41,6 +41,7 @@ import LoanDashboard from './pages/loan/loanDashboard';
 
 import HTermsAndConditions from './pages/health/healthConditions';
 import HealthCardIntro from './pages/health/healthinfo';
+import HealthCardForm from './pages/health/healthform';
 
 
 
@@ -111,6 +112,7 @@ function App() {
 
       <Route path="/health-info" element={<HealthCardIntro />} />
       <Route path="/health-terms" element={<HTermsAndConditions />} />
+      <Route path="/health-form" element={<HealthCardForm />} />
     </Routes>
     </Router>
    

@@ -22,4 +22,5 @@ urlpatterns = [
     path('api/', include('authentication.urls')),
     path('api/', include('scholarship.urls')),
     path('api/', include('loan.urls')),
+    path('api/', include('health.urls')),
 ]

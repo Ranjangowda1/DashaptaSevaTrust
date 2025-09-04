@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'corsheaders',
     'scholarship',
     'loan',
+    'health',
 ]
 
 MIDDLEWARE = [
